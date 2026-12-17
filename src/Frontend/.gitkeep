@@ -1,0 +1,14 @@
+$paths = @(
+    "src/Frontend/css/.gitkeep",
+    "src/Frontend/js/.gitkeep",
+    "src/Frontend/images/.gitkeep",
+    "src/Frontend/pages/.gitkeep",
+    "tests/UserService.Tests/.gitkeep",
+    "tests/VehicleService.Tests/.gitkeep",
+    "tests/BookingService.Tests/.gitkeep",
+    ".github/ISSUE_TEMPLATE/.gitkeep"
+)
+
+foreach ($path in $paths) {
+    New-Item -ItemType File -Force -Path $path | Out-Null
+}

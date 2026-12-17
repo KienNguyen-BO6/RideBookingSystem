@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/API-Gateway/">
+    <Project Path="src/API-Gateway/APIGateway/APIGateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/">
+    <Project Path="src/Services/BookingService/BookingService.csproj" />
+    <Project Path="src/Services/UserService/UserService.csproj" />
+    <Project Path="src/Services/VehicleService/VehicleService.csproj" />
+  </Folder>
+</Solution>
