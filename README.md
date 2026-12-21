@@ -1,20 +1,16 @@
-
 # Ride Booking System
 
 ## 1. Giới thiệu
 
-Ride Booking System là hệ thống đặt chuyến xe trực tuyến,
-được xây dựng phục vụ môn học Lập trình ứng dụng phân tán.
+Ride Booking System là hệ thống đặt chuyến xe trực tuyến, được xây dựng phục vụ môn học **Lập trình ứng dụng phân tán**.
 
-Hệ thống cho phép khách hàng đặt chuyến xe, tài xế tiếp nhận
-và thực hiện chuyến, quản trị viên quản lý phương tiện,
-tài xế và hoạt động đặt xe.
+Hệ thống cho phép khách hàng đặt chuyến xe, tài xế tiếp nhận và thực hiện chuyến, quản trị viên quản lý phương tiện, tài xế và hoạt động đặt xe.
 
 ## 2. Công nghệ sử dụng
 
 - C#
 - ASP.NET Core
-- .NET 10 LTS
+- .NET 10
 - Microservices Architecture
 - REST API
 - gRPC
@@ -26,16 +22,15 @@ tài xế và hoạt động đặt xe.
 
 ## 3. Kiến trúc hệ thống
 
-Hệ thống gồm:
+Hệ thống được tổ chức theo kiến trúc Microservices, gồm các thành phần:
 
-- API Gateway
-- User Service
-- Vehicle Service
-- Booking Service
-- Frontend
+- **API Gateway:** Tiếp nhận và định tuyến yêu cầu từ Frontend.
+- **User Service:** Quản lý tài khoản và thông tin người dùng.
+- **Vehicle Service:** Quản lý phương tiện và thông tin tài xế.
+- **Booking Service:** Quản lý yêu cầu đặt xe và trạng thái chuyến đi.
+- **Frontend:** Giao diện dành cho khách hàng, tài xế và quản trị viên.
 
-Các dịch vụ nghiệp vụ được triển khai độc lập
-và giao tiếp thông qua gRPC.
+Các dịch vụ nghiệp vụ được triển khai độc lập và giao tiếp với nhau thông qua gRPC.
 
 Frontend giao tiếp với API Gateway bằng REST API.
 
@@ -69,25 +64,25 @@ RideBookingSystem/
 
 ## 6. Cài đặt dự án
 
-Clone repository:
+### Clone repository
 
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/KienNguyen-BO6/RideBookingSystem.git
 ```
 
-Di chuyển vào thư mục:
+### Di chuyển vào thư mục dự án
 
 ```bash
 cd RideBookingSystem
 ```
 
-Khôi phục thư viện:
+### Khôi phục thư viện
 
 ```bash
 dotnet restore
 ```
 
-Biên dịch:
+### Biên dịch dự án
 
 ```bash
 dotnet build
@@ -104,4 +99,4 @@ Lập trình ứng dụng phân tán
 
 ## 9. Trạng thái dự án
 
-Giai đoạn khởi tạo cấu trúc dự án.
+Giai đoạn khởi tạo cấu trúc dự án và chuẩn bị môi trường phát triển.
