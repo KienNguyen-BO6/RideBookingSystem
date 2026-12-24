@@ -1,3 +1,4 @@
+using UserService.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,23 @@ app.MapGet("/health", () =>
         status = "Healthy",
         message = "User Service is working normally."
     });
+});
+
+var users = new List<User>
+{
+    new User
+    {
+        UserId = 1,
+        FullName = "Nguyen Van A",
+        Email = "a@example.com",
+        Phone = "0123456789",
+        Role = "Customer"
+    }
+};
+
+app.MapGet("/users", () =>
+{
+    return Results.Ok(users);
 });
 
 app.Run();
