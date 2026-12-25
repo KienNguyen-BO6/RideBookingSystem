@@ -72,4 +72,19 @@ RouteHandlerBuilder routeHandlerBuilder = app.MapPut("/users/{id}", (int id, Use
     return Results.Ok(user);
 });
 
+app.MapDelete("/users/{id}", (int id) =>
+{
+    var user = users.FirstOrDefault(u => u.UserId == id);
+
+    if (user == null)
+        return Results.NotFound();
+
+    users.Remove(user);
+
+    return Results.Ok(new
+    {
+        message = "User deleted successfully"
+    });
+});
+
 app.Run();
