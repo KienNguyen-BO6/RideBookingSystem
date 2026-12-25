@@ -57,4 +57,19 @@ app.MapPost("/users", (User newUser) =>
     return Results.Created($"/users/{newUser.UserId}", newUser);
 });
 
+RouteHandlerBuilder routeHandlerBuilder = app.MapPut("/users/{id}", (int id, User updatedUser) =>
+{
+    var user = users.FirstOrDefault(u => u.UserId == id);
+
+    if (user == null)
+        return Results.NotFound();
+
+    user.FullName = updatedUser.FullName;
+    user.Email = updatedUser.Email;
+    user.Phone = updatedUser.Phone;
+    user.Role = updatedUser.Role;
+
+    return Results.Ok(user);
+});
+
 app.Run();
