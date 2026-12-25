@@ -46,4 +46,15 @@ app.MapGet("/users/{id}", (int id) =>
     return Results.Ok(user);
 });
 
+app.MapPost("/users", (User newUser) =>
+{
+    newUser.UserId = users.Count == 0
+        ? 1
+        : users.Max(u => u.UserId) + 1;
+
+    users.Add(newUser);
+
+    return Results.Created($"/users/{newUser.UserId}", newUser);
+});
+
 app.Run();
