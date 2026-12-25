@@ -36,4 +36,14 @@ app.MapGet("/users", () =>
     return Results.Ok(users);
 });
 
+app.MapGet("/users/{id}", (int id) =>
+{
+    var user = users.FirstOrDefault(u => u.UserId == id);
+
+    if (user == null)
+        return Results.NotFound();
+
+    return Results.Ok(user);
+});
+
 app.Run();
