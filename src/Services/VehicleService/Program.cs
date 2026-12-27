@@ -25,5 +25,9 @@ var vehicles = new List<Vehicle>
 };
 
 app.MapGet("/", () => "VehicleService is running!");
+app.MapGet("/vehicles", () =>
+{
+    return Results.Ok(vehicles);
+});
 
 app.Run();
