@@ -25,9 +25,20 @@ var vehicles = new List<Vehicle>
 };
 
 app.MapGet("/", () => "VehicleService is running!");
+
 app.MapGet("/vehicles", () =>
 {
     return Results.Ok(vehicles);
+});
+
+app.MapGet("/vehicles/{id}", (int id) =>
+{
+    var vehicle = vehicles.FirstOrDefault(v => v.VehicleId == id);
+
+    if (vehicle == null)
+        return Results.NotFound();
+
+    return Results.Ok(vehicle);
 });
 
 app.Run();
