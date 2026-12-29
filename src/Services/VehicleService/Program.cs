@@ -41,4 +41,18 @@ app.MapGet("/vehicles/{id}", (int id) =>
     return Results.Ok(vehicle);
 });
 
+app.MapGet("/vehicles/{id}/status", (int id) =>
+{
+    var vehicle = vehicles.FirstOrDefault(v => v.VehicleId == id);
+
+    if (vehicle == null)
+        return Results.NotFound();
+
+    return Results.Ok(new
+    {
+        vehicleId = vehicle.VehicleId,
+        status = vehicle.Status
+    });
+});
+
 app.Run();
